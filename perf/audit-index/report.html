@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit index cost test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical engineering test report answering a code-review question.
+   IDEA: a planning-office ledger: ruled tables, verdict in the margin.
+   PICTURE: log-scale before/after latency bars per write op, cost side beside it.
+   COLOUR and TYPE: stone ground, black ink, brick accent for "without fix"; Schibsted Grotesk.
+   LAYOUT: verdict + key figures, then the chart, then ruled tables, finding, prod check. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5c5852,#a8a29a);--rule:light-dark(#cfcac2,#3a3531);--brick:#c8371e;--ok:light-dark(#111,#eeeae4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;text-wrap:balance}
+p{max-width:70ch;margin:0 0 12px}.mute{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:22px}
+.kpi{background:var(--panel);padding:16px}.kpi b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;white-space:nowrap}.kpi span{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:20px}
+.bars{display:grid;gap:14px}.row .lab{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.row .lab small{font-weight:400;color:var(--mute);white-space:nowrap}
+.bar{height:14px;margin-top:4px;background:var(--brick)}.bar.f{background:var(--ok)}
+.bv{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:0 0 14px}.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bad{color:var(--brick);font-weight:600}
+.note{border-left:3px solid var(--brick);padding-left:14px}
+pre{background:var(--panel);border:1px solid var(--rule);padding:12px;font-size:13px;margin:0 0 12px}
+.copy{float:right;font:600 14px inherit;min-height:44px;padding:0 14px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<section class="band"><div class="wrap">
+<h1>The audit lookup indexes add 60 MB and about 0.1 ms per audit row written, and make pushes 100–200× faster</h1>
+<p>This answers a review question on Database-Manager 1.9.3 (<code>v1.9-audit-lookup-indexes.yml</code>): how much does the extra index slow down writes, how big is it, and is there room in prod? The test ran on 2026-12-02 against ConfigHub 1.10.6 on localhost:8080 and MariaDB 10.3 in Docker, loaded with prod data: a 3.1 GB schema, with 1.45M rows in <code>property_ctxlevel_audit</code>.</p>
+<p class="mute">Scope: the change adds 7 indexes, one per Envers <em>collection</em> audit table, such as <code>property_ctxlevel_audit</code>. It does not touch <code>property_audit</code>, <code>propertykey_audit</code>, <code>ctxlevel_audit</code> or the other entity audit tables.</p>
+<div class="kpis">
+<div class="kpi"><b>+59.9 MB</b><span>new index size (+1.9% of the schema); grows about 6–11 MB a year</span></div>
+<div class="kpi"><b>5.2 s</b><span>full 1.9.3 migration against prod data; online DDL</span></div>
+<div class="kpi"><b>+29 / +140 µs</b><span>extra cost per audit INSERT / REVEND UPDATE (+4% / +17%)</span></div>
+<div class="kpi"><b>13.4 s → 61 ms</b><span>push that creates a key with 2 values</span></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+<div class="panel">
+<h2>Write latency through the push API, before and after the fix</h2>
+<div class="legend"><span><i style="background:var(--brick)"></i>Without index (1.9.2)</span><span><i style="background:var(--ok)"></i>With index (1.9.3)</span><span class="mute">Log scale, mean of sequential runs</span></div>
+<div class="bars" id="bars"></div>
+</div>
+<div>
+<h2>Verdict</h2>
+<p>The extra index write is real but small: about <b>0.03–0.14 ms</b> per link row. The control op (a value update, which never touches these tables) is unchanged: 20–30 ms before and 21–26 ms after.</p>
+<p>Each push that adds or removes a context link pays for the Envers <code>REVEND IS NULL … FOR UPDATE</code> lookup. Without the index that lookup scans about 725K index entries and takes <b>5.9 s</b>. With the index it reads one row in <b>0.09 ms</b>.</p>
+<p>Net effect on writes: much faster, not slower. One new caveat is described below.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Size and build time, measured on the prod snapshot</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Index</th><th>Table</th><th class="n">Rows</th><th class="n">Size</th><th class="n">Build</th></tr></thead><tbody id="sz"></tbody></table></div>
+<p class="mute" style="margin-top:10px">Sizes come from <code>mysql.innodb_index_stats</code> after ANALYZE. The data directory grew from 3,398 MB to 3,456 MB on disk. The build is in-place online DDL, so concurrent writes continue. It needs about 55 MB of temporary sort space in <code>tmpdir</code>. Each index entry is about 38 B. <code>property_ctxlevel_audit</code> has gained 160–300K rows a year since 2020.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid">
+<div>
+<h2>Isolated index-maintenance cost</h2>
+<p class="mute">Scratch copy of <code>property_ctxlevel_audit</code> (1.45M rows). 3 rounds × 20,000 rows, one commit per row, including the redo fsync.</p>
+<div class="scroll"><table><thead><tr><th>Operation</th><th class="n">Without</th><th class="n">With</th><th class="n">Δ</th></tr></thead><tbody id="mb"></tbody></table></div>
+</div>
+<div>
+<h2>Concurrent writers</h2>
+<p class="mute">All threads push to the same context levels (<code>Dev;Laser;*</code>, <code>Prod;Laser;*</code>). Failed pushes include knock-on failures after a failed create.</p>
+<div class="scroll"><table><thead><tr><th>Run</th><th class="n">Wall</th><th class="n">Create mean</th><th class="n">Failed</th></tr></thead><tbody id="cc"></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Caveat: under contention, the fix replaces 50-second lock timeouts with fast deadlocks</h2>
+<div class="note">
+<p>Without the index, the locked scan acts like a table lock, so concurrent pushes queue. At 8 threads they hit <code>Lock wait timeout exceeded</code> (15 times), which is the prod symptom. With the index, pushes really run in parallel. Two pushes on the same level can then lock in opposite order:</p>
+<ul>
+<li>One holds a gap lock on <code>idx_pca_lookup</code> from its lookup and waits for the shared level's <code>ctxlevel_audit</code> row.</li>
+<li>The other holds that row and needs to insert into the locked gap.</li>
+</ul>
+<p>InnoDB kills one of them in about 100 ms, and ConfigHub returns <code>304 "A relationship to another item exists…"</code>. In the 8-thread run, 22% of creates failed this way, while throughput rose from 0.04 to 21.5 cycles/s.</p>
+<p><b>Suggested follow-ups (not tested here):</b> retry error 1213 / SQLState 40001 on commit in <code>AStore</code> or in the push client, or run the app at READ COMMITTED, which removes most gap locks.</p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Is there room in prod? Run this to confirm</h2>
+<p>This test had no access to the prod database. Measured on the prod snapshot, the change needs about <b>60 MB</b> in the datadir, plus about the same again in <code>tmpdir</code> while it builds. Check on prod:</p>
+<button class="copy" id="cp" type="button">Copy</button>
+<pre id="q">SELECT table_name, table_rows,
+       ROUND(data_length/1048576) data_mb, ROUND(index_length/1048576) idx_mb
+FROM information_schema.tables
+WHERE table_schema = 'confighub'
+  AND table_name IN ('property_ctxlevel_audit','repofile_propertykey_audit',
+                     'repofile_ctxlevel_audit','team_useraccount_audit');
+SELECT @@datadir, @@tmpdir;
+-- then on the host: df -h &lt;datadir&gt; &lt;tmpdir&gt;
+-- expected index growth ≈ 40 bytes × table_rows</pre>
+<p class="mute">How to reproduce: run <code>perf/audit-index/run.sh</code> in ConfigHubPlatform. It runs the baseline, applies the real 1.9.3 jar, reverts, reruns the baseline as a noise check, then runs the DB microbenchmark. The noise-check rerun matched the baseline to within 1%.</p>
+</div></section>
+
+<script>{
+const ops=[["Envers lookup (one link)",5889,0.09,"SQL"],["Create key, 2 values (4 links)",13418,61,"push"],["Delete one value (2 links)",6724,30,"push"],["Delete key (2 links)",6724,27,"push"],["Update values (no links; control)",30,26,"push"]];
+const lo=Math.log10(0.05),hi=Math.log10(20000),w=v=>Math.max(1,(Math.log10(v)-lo)/(hi-lo)*100).toFixed(1);
+const fmt=v=>v>=1000?(v/1000).toFixed(1)+" s":v+" ms";
+document.getElementById("bars").innerHTML=ops.map(([n,a,b,k])=>`<div class="row"><div class="lab">${n}<small>${(a/b>=10?Math.round(a/b)+"× faster":"≈ same")}</small></div><div class="bar" style="width:${w(a)}%"></div><div class="bar f" style="width:${w(b)}%"></div><div class="bv"><span>${fmt(a)} → ${fmt(b)}</span><span>${k}</span></div></div>`).join("");
+const sz=[["idx_pca_lookup","property_ctxlevel_audit","1,412,976","54.64 MB","2,664 ms"],["idx_rpka_lookup","repofile_propertykey_audit","69,727","3.52 MB","175 ms"],["idx_rca_lookup","repofile_ctxlevel_audit","18,859","1.52 MB","103 ms"],["idx_tua_lookup","team_useraccount_audit","3,762","0.14 MB","20 ms"],["idx_cca / tta / tspa","ctxlevel_ctxlevel / team_token / token_securityprofile","0","0.06 MB","38 ms"],["Total","7 indexes","","59.9 MB","5.2 s (whole jar run)"]];
+document.getElementById("sz").innerHTML=sz.map(r=>`<tr>${r.map((c,i)=>`<td class="${i>1?"n":""}">${i<2&&c.startsWith("idx")?"<code>"+c+"</code>":c}</td>`).join("")}</tr>`).join("");
+const mb=[["INSERT audit row","764 µs","793 µs","+29 µs"],["UPDATE REVEND (link removed)","830 µs","970 µs","+140 µs"],["Lookup … REVEND IS NULL FOR UPDATE","5,889 ms","0.09 ms","−5.9 s"]];
+document.getElementById("mb").innerHTML=mb.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join("");
+const cc=[["No fix, 4 threads × 3","338 s","42.4 s","0 / 48",""],["No fix, 8 threads × 2","306 s","50.2 s","25 / 64","lock timeouts"],["Fix, 4 threads × 3","0.8 s","0.10 s","12 / 48","deadlocks"],["Fix, 8 threads × 40","14.9 s","0.15 s","303 / 1,280","deadlocks"]];
+document.getElementById("cc").innerHTML=cc.map(r=>`<tr><td>${r[0]}${r[4]?` <span class="mute">(${r[4]})</span>`:""}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n ${r[3].startsWith("0 ")?"":"bad"}">${r[3]}</td></tr>`).join("");
+const b=document.getElementById("cp");b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("q").textContent);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent="Copy",2000)});
+}</script>
+</body></html>

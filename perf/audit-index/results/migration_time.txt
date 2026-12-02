@@ -1,0 +1,9 @@
+migration_seconds=5.150409993
+id	dateexecuted	exectype
+v1.9-audit-lookup-idx-property-ctxlevel	2026-12-02 21:13:10	EXECUTED
+v1.9-audit-lookup-idx-repofile-ctxlevel	2026-12-02 21:13:10	EXECUTED
+v1.9-audit-lookup-idx-ctxlevel-ctxlevel	2026-12-02 21:13:10	EXECUTED
+v1.9-audit-lookup-idx-repofile-propertykey	2026-12-02 21:13:11	EXECUTED
+v1.9-audit-lookup-idx-team-token	2026-12-02 21:13:11	EXECUTED
+v1.9-audit-lookup-idx-team-useraccount	2026-12-02 21:13:11	EXECUTED
+v1.9-audit-lookup-idx-token-securityprofile	2026-12-02 21:13:11	EXECUTED

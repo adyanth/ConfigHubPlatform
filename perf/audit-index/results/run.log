@@ -1,0 +1,549 @@
+== A: baseline (no fix)
+Table	Op	Msg_type	Msg_text
+confighub.property_ctxlevel_audit	analyze	status	OK
+confighub.repofile_ctxlevel_audit	analyze	status	OK
+confighub.ctxlevel_ctxlevel_audit	analyze	status	OK
+confighub.repofile_propertykey_audit	analyze	status	OK
+confighub.team_token_audit	analyze	status	OK
+confighub.team_useraccount_audit	analyze	status	OK
+confighub.token_securityprofile_audit	analyze	status	OK
+table_name	index_name	approx_rows	pages	size_mb
+ctxlevel_ctxlevel_audit	FKs9ux7hkhefghun48f10l057yf	0	1	0.02
+ctxlevel_ctxlevel_audit	PRIMARY	0	1	0.02
+property_ctxlevel_audit	FK836wucyouiewg9olc674m8q9u	1455809	5038	78.72
+property_ctxlevel_audit	PRIMARY	1455809	4908	76.69
+repofile_ctxlevel_audit	FK8jvey1udvbi0tptxty36bwphq	18465	97	1.52
+repofile_ctxlevel_audit	PRIMARY	18465	97	1.52
+repofile_propertykey_audit	FK2d5fcxo0ajndhid47y38m59su	69472	289	4.52
+repofile_propertykey_audit	PRIMARY	69472	289	4.52
+team_token_audit	FK95jswh4td882mk7cgfcxuakaq	0	1	0.02
+team_token_audit	PRIMARY	0	1	0.02
+team_useraccount_audit	FK38698ptunglrx8d89jk1rth9d	3762	12	0.19
+team_useraccount_audit	PRIMARY	3762	14	0.22
+token_securityprofile_audit	FKntqc411w5b3ps0xtqfpxsl8gl	0	1	0.02
+token_securityprofile_audit	PRIMARY	0	1	0.02
+new_lookup_indexes_total_mb
+NULL
+schema_total_mb
+3095.2
+{
+ "sequential": {
+  "cycles": 10,
+  "wall_s": 268.97,
+  "cycles_per_s": 0.04,
+  "ops": {
+   "create": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 13418.3,
+    "p50_ms": 13420.0,
+    "p95_ms": 13474.2,
+    "p99_ms": 13474.2,
+    "max_ms": 13474.2
+   },
+   "update": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 30.0,
+    "p50_ms": 28.9,
+    "p95_ms": 40.1,
+    "p99_ms": 40.1,
+    "max_ms": 40.1
+   },
+   "delvalue": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 6724.2,
+    "p50_ms": 6741.3,
+    "p95_ms": 6789.6,
+    "p99_ms": 6789.6,
+    "max_ms": 6789.6
+   },
+   "delkey": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 6724.3,
+    "p50_ms": 6736.8,
+    "p95_ms": 6769.2,
+    "p99_ms": 6769.2,
+    "max_ms": 6769.2
+   }
+  }
+ }
+}
+{
+ "concurrent": {
+  "threads": 4,
+  "cycles": 12,
+  "wall_s": 337.88,
+  "cycles_per_s": 0.04,
+  "ops": {
+   "create": {
+    "n": 12,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 42417.8,
+    "p50_ms": 42556.7,
+    "p95_ms": 56730.2,
+    "p99_ms": 56730.2,
+    "max_ms": 56730.2
+   },
+   "update": {
+    "n": 12,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 57.1,
+    "p50_ms": 64.5,
+    "p95_ms": 74.2,
+    "p99_ms": 74.2,
+    "max_ms": 74.2
+   },
+   "delvalue": {
+    "n": 12,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 38746.0,
+    "p50_ms": 42203.6,
+    "p95_ms": 49666.4,
+    "p99_ms": 49666.4,
+    "max_ms": 49666.4
+   },
+   "delkey": {
+    "n": 12,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 27998.9,
+    "p50_ms": 28040.1,
+    "p95_ms": 28195.3,
+    "p99_ms": 28195.3,
+    "max_ms": 28195.3
+   }
+  }
+ }
+}
+== B: apply Database-Manager 1.9.3
+migration_seconds=5.150409993
+id	dateexecuted	exectype
+v1.9-audit-lookup-idx-property-ctxlevel	2026-12-02 21:13:10	EXECUTED
+v1.9-audit-lookup-idx-repofile-ctxlevel	2026-12-02 21:13:10	EXECUTED
+v1.9-audit-lookup-idx-ctxlevel-ctxlevel	2026-12-02 21:13:10	EXECUTED
+v1.9-audit-lookup-idx-repofile-propertykey	2026-12-02 21:13:11	EXECUTED
+v1.9-audit-lookup-idx-team-token	2026-12-02 21:13:11	EXECUTED
+v1.9-audit-lookup-idx-team-useraccount	2026-12-02 21:13:11	EXECUTED
+v1.9-audit-lookup-idx-token-securityprofile	2026-12-02 21:13:11	EXECUTED
+Table	Op	Msg_type	Msg_text
+confighub.property_ctxlevel_audit	analyze	status	OK
+confighub.repofile_ctxlevel_audit	analyze	status	OK
+confighub.ctxlevel_ctxlevel_audit	analyze	status	OK
+confighub.repofile_propertykey_audit	analyze	status	OK
+confighub.team_token_audit	analyze	status	OK
+confighub.team_useraccount_audit	analyze	status	OK
+confighub.token_securityprofile_audit	analyze	status	OK
+table_name	index_name	approx_rows	pages	size_mb
+ctxlevel_ctxlevel_audit	FKs9ux7hkhefghun48f10l057yf	0	1	0.02
+ctxlevel_ctxlevel_audit	PRIMARY	0	1	0.02
+ctxlevel_ctxlevel_audit	idx_cca_lookup	0	1	0.02
+property_ctxlevel_audit	FK836wucyouiewg9olc674m8q9u	1412976	5038	78.72
+property_ctxlevel_audit	PRIMARY	1412976	4908	76.69
+property_ctxlevel_audit	idx_pca_lookup	1412976	3497	54.64
+repofile_ctxlevel_audit	FK8jvey1udvbi0tptxty36bwphq	18859	97	1.52
+repofile_ctxlevel_audit	PRIMARY	18859	97	1.52
+repofile_ctxlevel_audit	idx_rca_lookup	18859	97	1.52
+repofile_propertykey_audit	FK2d5fcxo0ajndhid47y38m59su	69727	289	4.52
+repofile_propertykey_audit	PRIMARY	69727	289	4.52
+repofile_propertykey_audit	idx_rpka_lookup	69727	225	3.52
+team_token_audit	FK95jswh4td882mk7cgfcxuakaq	0	1	0.02
+team_token_audit	PRIMARY	0	1	0.02
+team_token_audit	idx_tta_lookup	0	1	0.02
+team_useraccount_audit	FK38698ptunglrx8d89jk1rth9d	3762	12	0.19
+team_useraccount_audit	PRIMARY	3762	14	0.22
+team_useraccount_audit	idx_tua_lookup	3762	9	0.14
+token_securityprofile_audit	FKntqc411w5b3ps0xtqfpxsl8gl	0	1	0.02
+token_securityprofile_audit	PRIMARY	0	1	0.02
+token_securityprofile_audit	idx_tspa_lookup	0	1	0.02
+new_lookup_indexes_total_mb
+59.86
+schema_total_mb
+3155.0
+{
+ "sequential": {
+  "cycles": 10,
+  "wall_s": 1.44,
+  "cycles_per_s": 6.95,
+  "ops": {
+   "create": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 61.3,
+    "p50_ms": 60.4,
+    "p95_ms": 69.9,
+    "p99_ms": 69.9,
+    "max_ms": 69.9
+   },
+   "update": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 25.7,
+    "p50_ms": 26.0,
+    "p95_ms": 27.8,
+    "p99_ms": 27.8,
+    "max_ms": 27.8
+   },
+   "delvalue": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 29.6,
+    "p50_ms": 28.3,
+    "p95_ms": 38.1,
+    "p99_ms": 38.1,
+    "max_ms": 38.1
+   },
+   "delkey": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 27.2,
+    "p50_ms": 27.8,
+    "p95_ms": 30.5,
+    "p99_ms": 30.5,
+    "max_ms": 30.5
+   }
+  }
+ }
+}
+{
+ "concurrent": {
+  "threads": 4,
+  "cycles": 12,
+  "wall_s": 0.82,
+  "cycles_per_s": 14.58,
+  "ops": {
+   "create": {
+    "n": 9,
+    "errors": 3,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\""
+    ],
+    "mean_ms": 101.2,
+    "p50_ms": 97.1,
+    "p95_ms": 156.2,
+    "p99_ms": 156.2,
+    "max_ms": 156.2
+   },
+   "update": {
+    "n": 11,
+    "errors": 1,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\""
+    ],
+    "mean_ms": 85.0,
+    "p50_ms": 80.0,
+    "p95_ms": 154.8,
+    "p99_ms": 154.8,
+    "max_ms": 154.8
+   },
+   "delvalue": {
+    "n": 8,
+    "errors": 4,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_B_with_index_e14c88_t2_0\",\"push\":false}\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_B_with_index_e14c88_t2_1\",\"push\":false}\""
+    ],
+    "mean_ms": 42.5,
+    "p50_ms": 44.4,
+    "p95_ms": 77.6,
+    "p99_ms": 77.6,
+    "max_ms": 77.6
+   },
+   "delkey": {
+    "n": 8,
+    "errors": 4,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_B_with_index_e14c88_t2_0\",\"push\":false}\""
+    ],
+    "mean_ms": 35.1,
+    "p50_ms": 35.3,
+    "p95_ms": 47.5,
+    "p99_ms": 47.5,
+    "max_ms": 47.5
+   }
+  }
+ }
+}
+{
+ "sequential": {
+  "cycles": 150,
+  "wall_s": 18.26,
+  "cycles_per_s": 8.22,
+  "ops": {
+   "create": {
+    "n": 150,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 53.7,
+    "p50_ms": 52.9,
+    "p95_ms": 62.4,
+    "p99_ms": 68.4,
+    "max_ms": 70.8
+   },
+   "update": {
+    "n": 150,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 21.3,
+    "p50_ms": 21.1,
+    "p95_ms": 24.7,
+    "p99_ms": 26.1,
+    "max_ms": 26.7
+   },
+   "delvalue": {
+    "n": 150,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 23.0,
+    "p50_ms": 22.7,
+    "p95_ms": 27.0,
+    "p99_ms": 31.6,
+    "max_ms": 33.5
+   },
+   "delkey": {
+    "n": 150,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 23.7,
+    "p50_ms": 22.8,
+    "p95_ms": 27.4,
+    "p99_ms": 36.9,
+    "max_ms": 155.0
+   }
+  }
+ }
+}
+{
+ "concurrent": {
+  "threads": 8,
+  "cycles": 320,
+  "wall_s": 14.88,
+  "cycles_per_s": 21.5,
+  "ops": {
+   "create": {
+    "n": 250,
+    "errors": 70,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\""
+    ],
+    "mean_ms": 146.6,
+    "p50_ms": 150.1,
+    "p95_ms": 182.9,
+    "p99_ms": 195.2,
+    "max_ms": 202.3
+   },
+   "update": {
+    "n": 306,
+    "errors": 14,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\""
+    ],
+    "mean_ms": 116.5,
+    "p50_ms": 130.3,
+    "p95_ms": 172.3,
+    "p99_ms": 182.3,
+    "max_ms": 213.2
+   },
+   "delvalue": {
+    "n": 190,
+    "errors": 130,
+    "error_samples": [
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_B_large_46edd9_t2_4\",\"push\":false}\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_B_large_46edd9_t2_5\",\"push\":false}\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\""
+    ],
+    "mean_ms": 81.8,
+    "p50_ms": 87.7,
+    "p95_ms": 113.8,
+    "p99_ms": 132.6,
+    "max_ms": 134.0
+   },
+   "delkey": {
+    "n": 231,
+    "errors": 89,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_B_large_46edd9_t2_4\",\"push\":false}\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_B_large_46edd9_t2_5\",\"push\":false}\""
+    ],
+    "mean_ms": 35.6,
+    "p50_ms": 34.1,
+    "p95_ms": 55.1,
+    "p99_ms": 66.8,
+    "max_ms": 79.6
+   }
+  }
+ }
+}
+== A': revert to baseline (noise check)
+{
+ "sequential": {
+  "cycles": 10,
+  "wall_s": 271.48,
+  "cycles_per_s": 0.04,
+  "ops": {
+   "create": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 13565.4,
+    "p50_ms": 13597.1,
+    "p95_ms": 13640.5,
+    "p99_ms": 13640.5,
+    "max_ms": 13640.5
+   },
+   "update": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 20.3,
+    "p50_ms": 20.2,
+    "p95_ms": 22.3,
+    "p99_ms": 22.3,
+    "max_ms": 22.3
+   },
+   "delvalue": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 6784.1,
+    "p50_ms": 6779.4,
+    "p95_ms": 6875.6,
+    "p99_ms": 6875.6,
+    "max_ms": 6875.6
+   },
+   "delkey": {
+    "n": 10,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 6778.3,
+    "p50_ms": 6783.5,
+    "p95_ms": 6803.4,
+    "p99_ms": 6803.4,
+    "max_ms": 6803.4
+   }
+  }
+ }
+}
+{
+ "concurrent": {
+  "threads": 4,
+  "cycles": 12,
+  "wall_s": 340.16,
+  "cycles_per_s": 0.04,
+  "ops": {
+   "create": {
+    "n": 12,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 42691.3,
+    "p50_ms": 49727.5,
+    "p95_ms": 56925.9,
+    "p99_ms": 56925.9,
+    "max_ms": 56925.9
+   },
+   "update": {
+    "n": 12,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 49.5,
+    "p50_ms": 58.8,
+    "p95_ms": 62.5,
+    "p99_ms": 62.5,
+    "max_ms": 62.5
+   },
+   "delvalue": {
+    "n": 12,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 38945.0,
+    "p50_ms": 42351.0,
+    "p95_ms": 49646.2,
+    "p99_ms": 49646.2,
+    "max_ms": 49646.2
+   },
+   "delkey": {
+    "n": 12,
+    "errors": 0,
+    "error_samples": [],
+    "mean_ms": 28274.3,
+    "p50_ms": 28260.5,
+    "p95_ms": 28616.4,
+    "p99_ms": 28616.4,
+    "max_ms": 28616.4
+   }
+  }
+ }
+}
+== DB microbenchmark (scratch copy only)
+### WITHOUT idx_pca_lookup
+id	select_type	table	type	possible_keys	key	key_len	ref	rows	Extra
+1	PRIMARY	bench_pca	ref	FK836wucyouiewg9olc674m8q9u	FK836wucyouiewg9olc674m8q9u	9	const	725555	Using index condition; Using where
+3	SUBQUERY	bench_probe	ALL	NULL	NULL	NULL	NULL	50	
+2	SUBQUERY	bench_probe	ALL	NULL	NULL	NULL	NULL	50	
+test	ms_per_lookup
+lookup_50	5888.614
+test	rows_	us_per_row
+insert	20000	723.2
+test	rows_	us_per_row
+update_revend	20000	857.8
+test	rows_	us_per_row
+insert	20000	796.2
+test	rows_	us_per_row
+update_revend	20000	781.1
+test	rows_	us_per_row
+insert	20000	772.7
+test	rows_	us_per_row
+update_revend	20000	848.9
+### build index on 1.45M-row copy
+1	2.78662783	CREATE INDEX idx_pca_lookup ON bench_pca (properties_id, context_id, REVEND)
+Table	Op	Msg_type	Msg_text
+confighub.bench_pca	analyze	status	OK
+index_name	size_mb
+FK836wucyouiewg9olc674m8q9u	78.72
+PRIMARY	75.69
+idx_pca_lookup	54.64
+### WITH idx_pca_lookup
+id	select_type	table	type	possible_keys	key	key_len	ref	rows	Extra
+1	PRIMARY	bench_pca	ref	FK836wucyouiewg9olc674m8q9u,idx_pca_lookup	idx_pca_lookup	25	const,const,const	1	Using index condition; Using where
+3	SUBQUERY	bench_probe	ALL	NULL	NULL	NULL	NULL	50	
+2	SUBQUERY	bench_probe	ALL	NULL	NULL	NULL	NULL	50	
+test	ms_per_lookup
+lookup_50	0.091
+test	rows_	us_per_row
+insert	20000	800.2
+test	rows_	us_per_row
+update_revend	20000	951.3
+test	rows_	us_per_row
+insert	20000	807.9
+test	rows_	us_per_row
+update_revend	20000	1042.6
+test	rows_	us_per_row
+insert	20000	771.2
+test	rows_	us_per_row
+update_revend	20000	916.6
+== leftover benchmark keys (should be 0)
+COUNT(*)
+93

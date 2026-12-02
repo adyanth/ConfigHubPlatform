@@ -1,0 +1,23 @@
+3456	/var/lib/mysql/confighub
+-rw-rw---- 1 mysql mysql   10485760 Dec  2 19:52 /var/lib/mysql/confighub/absolutefilepath_audit.ibd
+-rw-rw---- 1 mysql mysql     196608 Dec  2 19:52 /var/lib/mysql/confighub/accessrule_audit.ibd
+-rw-rw---- 1 mysql mysql  239075328 Dec  2 21:13 /var/lib/mysql/confighub/ctxlevel_audit.ibd
+-rw-rw---- 1 mysql mysql      98304 Dec  2 21:13 /var/lib/mysql/confighub/ctxlevel_ctxlevel_audit.ibd
+-rw-rw---- 1 mysql mysql      98304 Dec  2 19:53 /var/lib/mysql/confighub/level_audit.ibd
+-rw-rw---- 1 mysql mysql      81920 Dec  2 19:53 /var/lib/mysql/confighub/level_level_audit.ibd
+-rw-rw---- 1 mysql mysql 2042626048 Dec  2 21:13 /var/lib/mysql/confighub/property_audit.ibd
+-rw-rw---- 1 mysql mysql  230686720 Dec  2 21:13 /var/lib/mysql/confighub/property_ctxlevel_audit.ibd
+-rw-rw---- 1 mysql mysql      81920 Dec  2 19:55 /var/lib/mysql/confighub/property_level_audit.ibd
+-rw-rw---- 1 mysql mysql  167772160 Dec  2 21:13 /var/lib/mysql/confighub/propertykey_audit.ibd
+-rw-rw---- 1 mysql mysql  213909504 Dec  2 19:56 /var/lib/mysql/confighub/repofile_audit.ibd
+-rw-rw---- 1 mysql mysql   11534336 Dec  2 19:56 /var/lib/mysql/confighub/repofile_ctxlevel_audit.ibd
+-rw-rw---- 1 mysql mysql      81920 Dec  2 19:56 /var/lib/mysql/confighub/repofile_level_audit.ibd
+-rw-rw---- 1 mysql mysql   18874368 Dec  2 21:13 /var/lib/mysql/confighub/repofile_propertykey_audit.ibd
+-rw-rw---- 1 mysql mysql     163840 Dec  2 19:56 /var/lib/mysql/confighub/repository_audit.ibd
+-rw-rw---- 1 mysql mysql      98304 Dec  2 19:57 /var/lib/mysql/confighub/securityprofile_audit.ibd
+-rw-rw---- 1 mysql mysql      98304 Dec  2 19:57 /var/lib/mysql/confighub/tag_audit.ibd
+-rw-rw---- 1 mysql mysql   31457280 Dec  2 19:57 /var/lib/mysql/confighub/team_audit.ibd
+-rw-rw---- 1 mysql mysql      98304 Dec  2 21:13 /var/lib/mysql/confighub/team_token_audit.ibd
+-rw-rw---- 1 mysql mysql     655360 Dec  2 21:13 /var/lib/mysql/confighub/team_useraccount_audit.ibd
+-rw-rw---- 1 mysql mysql     180224 Dec  2 19:58 /var/lib/mysql/confighub/token_audit.ibd
+-rw-rw---- 1 mysql mysql      98304 Dec  2 21:13 /var/lib/mysql/confighub/token_securityprofile_audit.ibd

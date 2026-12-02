@@ -1,0 +1,95 @@
+{
+ "label": "A_8threads",
+ "started": "2026-12-02T15:33:52",
+ "sequential": {
+  "cycles": 0,
+  "wall_s": 0.0,
+  "cycles_per_s": 0.0,
+  "ops": {
+   "create": {
+    "n": 0,
+    "errors": 0,
+    "error_samples": []
+   },
+   "update": {
+    "n": 0,
+    "errors": 0,
+    "error_samples": []
+   },
+   "delvalue": {
+    "n": 0,
+    "errors": 0,
+    "error_samples": []
+   },
+   "delkey": {
+    "n": 0,
+    "errors": 0,
+    "error_samples": []
+   }
+  }
+ },
+ "concurrent": {
+  "threads": 8,
+  "cycles": 16,
+  "wall_s": 306.31,
+  "cycles_per_s": 0.05,
+  "ops": {
+   "create": {
+    "n": 8,
+    "errors": 8,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\""
+    ],
+    "mean_ms": 50162.3,
+    "p50_ms": 60708.2,
+    "p95_ms": 62023.7,
+    "p99_ms": 62023.7,
+    "max_ms": 62023.7
+   },
+   "update": {
+    "n": 13,
+    "errors": 3,
+    "error_samples": [
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\"",
+     "304 \"A relationship to another item exists, preventing this transaction.\""
+    ],
+    "mean_ms": 26842.8,
+    "p50_ms": 84.8,
+    "p95_ms": 93094.0,
+    "p99_ms": 93094.0,
+    "max_ms": 93094.0
+   },
+   "delvalue": {
+    "n": 8,
+    "errors": 8,
+    "error_samples": [
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_A_8threads_7fa94c_t5_1\",\"push\":false}\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_A_8threads_7fa94c_t3_1\",\"push\":false}\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_A_8threads_7fa94c_t7_0\",\"push\":false}\""
+    ],
+    "mean_ms": 27315.9,
+    "p50_ms": 37531.4,
+    "p95_ms": 52796.6,
+    "p99_ms": 52796.6,
+    "max_ms": 52796.6
+   },
+   "delkey": {
+    "n": 10,
+    "errors": 6,
+    "error_samples": [
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_A_8threads_7fa94c_t5_1\",\"push\":false}\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_A_8threads_7fa94c_t3_1\",\"push\":false}\"",
+     "304 \"Push updates are disabled for specified key.; {\"key\":\"IDXBENCH_A_8threads_7fa94c_t7_0\",\"push\":false}\""
+    ],
+    "mean_ms": 30086.0,
+    "p50_ms": 29969.5,
+    "p95_ms": 59941.4,
+    "p99_ms": 59941.4,
+    "max_ms": 59941.4
+   }
+  }
+ }
+}

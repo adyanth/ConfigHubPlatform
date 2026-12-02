@@ -1,0 +1,46 @@
+### WITHOUT idx_pca_lookup
+id	select_type	table	type	possible_keys	key	key_len	ref	rows	Extra
+1	PRIMARY	bench_pca	ref	FK836wucyouiewg9olc674m8q9u	FK836wucyouiewg9olc674m8q9u	9	const	725555	Using index condition; Using where
+3	SUBQUERY	bench_probe	ALL	NULL	NULL	NULL	NULL	50	
+2	SUBQUERY	bench_probe	ALL	NULL	NULL	NULL	NULL	50	
+test	ms_per_lookup
+lookup_50	5888.614
+test	rows_	us_per_row
+insert	20000	723.2
+test	rows_	us_per_row
+update_revend	20000	857.8
+test	rows_	us_per_row
+insert	20000	796.2
+test	rows_	us_per_row
+update_revend	20000	781.1
+test	rows_	us_per_row
+insert	20000	772.7
+test	rows_	us_per_row
+update_revend	20000	848.9
+### build index on 1.45M-row copy
+1	2.78662783	CREATE INDEX idx_pca_lookup ON bench_pca (properties_id, context_id, REVEND)
+Table	Op	Msg_type	Msg_text
+confighub.bench_pca	analyze	status	OK
+index_name	size_mb
+FK836wucyouiewg9olc674m8q9u	78.72
+PRIMARY	75.69
+idx_pca_lookup	54.64
+### WITH idx_pca_lookup
+id	select_type	table	type	possible_keys	key	key_len	ref	rows	Extra
+1	PRIMARY	bench_pca	ref	FK836wucyouiewg9olc674m8q9u,idx_pca_lookup	idx_pca_lookup	25	const,const,const	1	Using index condition; Using where
+3	SUBQUERY	bench_probe	ALL	NULL	NULL	NULL	NULL	50	
+2	SUBQUERY	bench_probe	ALL	NULL	NULL	NULL	NULL	50	
+test	ms_per_lookup
+lookup_50	0.091
+test	rows_	us_per_row
+insert	20000	800.2
+test	rows_	us_per_row
+update_revend	20000	951.3
+test	rows_	us_per_row
+insert	20000	807.9
+test	rows_	us_per_row
+update_revend	20000	1042.6
+test	rows_	us_per_row
+insert	20000	771.2
+test	rows_	us_per_row
+update_revend	20000	916.6

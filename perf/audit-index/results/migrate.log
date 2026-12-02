@@ -1,0 +1,18 @@
+Loading class `com.mysql.jdbc.Driver'. This is deprecated. The new driver class is `com.mysql.cj.jdbc.Driver'. The driver is automatically registered via the SPI and manual loading of the driver class is generally unnecessary.
+INFO 12/2/26 9:13 PM: liquibase: Successfully acquired change log lock
+INFO 12/2/26 9:13 PM: liquibase: Reading from confighub.DATABASECHANGELOG
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-property-ctxlevel::adyanth: Index idx_pca_lookup created
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-property-ctxlevel::adyanth: ChangeSet db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-property-ctxlevel::adyanth ran successfully in 2664ms
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-repofile-ctxlevel::adyanth: Index idx_rca_lookup created
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-repofile-ctxlevel::adyanth: ChangeSet db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-repofile-ctxlevel::adyanth ran successfully in 103ms
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-ctxlevel-ctxlevel::adyanth: Index idx_cca_lookup created
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-ctxlevel-ctxlevel::adyanth: ChangeSet db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-ctxlevel-ctxlevel::adyanth ran successfully in 18ms
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-repofile-propertykey::adyanth: Index idx_rpka_lookup created
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-repofile-propertykey::adyanth: ChangeSet db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-repofile-propertykey::adyanth ran successfully in 175ms
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-team-token::adyanth: Index idx_tta_lookup created
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-team-token::adyanth: ChangeSet db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-team-token::adyanth ran successfully in 12ms
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-team-useraccount::adyanth: Index idx_tua_lookup created
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-team-useraccount::adyanth: ChangeSet db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-team-useraccount::adyanth ran successfully in 20ms
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-token-securityprofile::adyanth: Index idx_tspa_lookup created
+INFO 12/2/26 9:13 PM: liquibase: db/changelog-master.yml: db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-token-securityprofile::adyanth: ChangeSet db/changes/v1.9-audit-lookup-indexes.yml::v1.9-audit-lookup-idx-token-securityprofile::adyanth ran successfully in 8ms
+INFO 12/2/26 9:13 PM: liquibase: Successfully released change log lock

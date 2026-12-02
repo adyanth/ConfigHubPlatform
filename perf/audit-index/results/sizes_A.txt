@@ -1,0 +1,27 @@
+Table	Op	Msg_type	Msg_text
+confighub.property_ctxlevel_audit	analyze	status	OK
+confighub.repofile_ctxlevel_audit	analyze	status	OK
+confighub.ctxlevel_ctxlevel_audit	analyze	status	OK
+confighub.repofile_propertykey_audit	analyze	status	OK
+confighub.team_token_audit	analyze	status	OK
+confighub.team_useraccount_audit	analyze	status	OK
+confighub.token_securityprofile_audit	analyze	status	OK
+table_name	index_name	approx_rows	pages	size_mb
+ctxlevel_ctxlevel_audit	FKs9ux7hkhefghun48f10l057yf	0	1	0.02
+ctxlevel_ctxlevel_audit	PRIMARY	0	1	0.02
+property_ctxlevel_audit	FK836wucyouiewg9olc674m8q9u	1455809	5038	78.72
+property_ctxlevel_audit	PRIMARY	1455809	4908	76.69
+repofile_ctxlevel_audit	FK8jvey1udvbi0tptxty36bwphq	18465	97	1.52
+repofile_ctxlevel_audit	PRIMARY	18465	97	1.52
+repofile_propertykey_audit	FK2d5fcxo0ajndhid47y38m59su	69472	289	4.52
+repofile_propertykey_audit	PRIMARY	69472	289	4.52
+team_token_audit	FK95jswh4td882mk7cgfcxuakaq	0	1	0.02
+team_token_audit	PRIMARY	0	1	0.02
+team_useraccount_audit	FK38698ptunglrx8d89jk1rth9d	3762	12	0.19
+team_useraccount_audit	PRIMARY	3762	14	0.22
+token_securityprofile_audit	FKntqc411w5b3ps0xtqfpxsl8gl	0	1	0.02
+token_securityprofile_audit	PRIMARY	0	1	0.02
+new_lookup_indexes_total_mb
+NULL
+schema_total_mb
+3095.2
